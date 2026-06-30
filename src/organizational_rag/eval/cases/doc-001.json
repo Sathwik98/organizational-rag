@@ -1,0 +1,21 @@
+{
+  "document_id": "doc-006",
+  "description": "Payment retry tech spec (Asta) — engineering doc with services, project",
+  "expected_namespace": "engineering",
+  "expected_type": "tech_spec",
+  "expected_entities": {
+    "person": ["Asta"],
+    "service": ["payment-service"],
+    "project": ["payment-retry"],
+    "okr": []
+  },
+  "expected_relationships": [
+    {
+      "source_label": "Person",
+      "source_name": "Asta",
+      "relation": "AUTHORED",
+      "target_label": "Document",
+      "target_name": "doc-006"
+    }
+  ]
+}

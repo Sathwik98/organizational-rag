@@ -1,0 +1,12 @@
+{
+  "document_id": "doc-005",
+  "file_name": "doc_005_org_rag_prd.docx",
+  "title": "PRD \u2014 Organizational RAG System",
+  "source": "notion",
+  "author": "Thor Odinson",
+  "author_email": "thor@acmecorp.com",
+  "created_at": "2026-05-01T10:00:00Z",
+  "updated_at": "2026-06-01T12:00:00Z",
+  "namespace": "product",
+  "type": "prd"
+}

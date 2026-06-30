@@ -1,0 +1,12 @@
+{
+  "document_id": "doc-009",
+  "file_name": "doc_009_notification_service_rca.docx",
+  "title": "RCA \u2014 Notification Service Kafka Consumer Lag",
+  "source": "confluence",
+  "author": "Yuno",
+  "author_email": "yuno@acmecorp.com",
+  "created_at": "2026-03-05T14:00:00Z",
+  "updated_at": "2026-03-06T09:00:00Z",
+  "namespace": "engineering",
+  "type": "rca"
+}

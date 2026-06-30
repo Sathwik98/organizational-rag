@@ -1,0 +1,21 @@
+{
+  "document_id": "doc-005",
+  "description": "Organizational RAG PRD (Thor) — product document",
+  "expected_namespace": "product",
+  "expected_type": "prd",
+  "expected_entities": {
+    "person": ["Thor Odinson"],
+    "service": ["internal-tools"],
+    "project": ["org-rag"],
+    "okr": []
+  },
+  "expected_relationships": [
+    {
+      "source_label": "Person",
+      "source_name": "Thor Odinson",
+      "relation": "AUTHORED",
+      "target_label": "Document",
+      "target_name": "doc-005"
+    }
+  ]
+}

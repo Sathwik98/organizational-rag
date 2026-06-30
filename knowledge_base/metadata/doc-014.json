@@ -1,0 +1,12 @@
+{
+  "document_id": "doc-014",
+  "file_name": "doc_014_bvs_verification_rca.docx",
+  "title": "RCA \u2014 BVS Document Verification Service Outage",
+  "source": "confluence",
+  "author": "Kakashi Hatake",
+  "author_email": "kakashi@acmecorp.com",
+  "created_at": "2026-04-15T13:00:00Z",
+  "updated_at": "2026-04-16T10:00:00Z",
+  "namespace": "engineering",
+  "type": "rca"
+}

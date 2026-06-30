@@ -1,0 +1,12 @@
+{
+  "document_id": "doc-002",
+  "file_name": "doc_002_mms_rca.docx",
+  "title": "RCA \u2014 MMS API Test DB Outage",
+  "source": "confluence",
+  "author": "Naruto Uzumaki",
+  "author_email": "naruto@acmecorp.com",
+  "created_at": "2026-04-08T11:00:00Z",
+  "updated_at": "2026-04-09T08:45:00Z",
+  "namespace": "engineering",
+  "type": "rca"
+}

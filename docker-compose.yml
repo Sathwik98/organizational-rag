@@ -1,0 +1,117 @@
+services:
+  # ------------------------------------------------------------------
+  # FastAPI application
+  # ------------------------------------------------------------------
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=mysql+asyncmy://orgbuddy:orgbuddy@mysql:3306/orgbuddy
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=${NEO4J_USER:-neo4j}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD}
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_ENVIRONMENT=${PINECONE_ENVIRONMENT}
+      - PINECONE_INDEX_NAME=orgbuddy
+      - ENRICHMENT_LLM_PROVIDER=${ENRICHMENT_LLM_PROVIDER:-nebius}
+      - PARSER_BACKEND=pdfplumber
+      - NEBIUS_API_KEY=${NEBIUS_API_KEY}
+      - NEBIUS_BASE_URL=${NEBIUS_BASE_URL}
+      - NEBIUS_MODEL=${NEBIUS_MODEL}
+      - FIREWORKS_API_KEY=${FIREWORKS_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - KNOWLEDGE_BASE_PATH=/app/knowledge_base
+    volumes:
+      - ./knowledge_base:/app/knowledge_base
+      - ./src:/app/src
+    depends_on:
+      - redis
+      - mysql
+
+  # ------------------------------------------------------------------
+  # Dramatiq worker
+  # ------------------------------------------------------------------
+  worker:
+    build:
+      context: .
+      dockerfile: docker/worker.Dockerfile
+    command: ["dramatiq", "organizational_rag.workers.actors", "--processes", "1", "--threads", "1"]
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=mysql+asyncmy://orgbuddy:orgbuddy@mysql:3306/orgbuddy
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=${NEO4J_USER:-neo4j}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD}
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_ENVIRONMENT=${PINECONE_ENVIRONMENT}
+      - PINECONE_INDEX_NAME=orgbuddy
+      - ENRICHMENT_LLM_PROVIDER=${ENRICHMENT_LLM_PROVIDER:-nebius}
+      - PARSER_BACKEND=pdfplumber
+      - NEBIUS_API_KEY=${NEBIUS_API_KEY}
+      - NEBIUS_BASE_URL=${NEBIUS_BASE_URL}
+      - NEBIUS_MODEL=${NEBIUS_MODEL}
+      - FIREWORKS_API_KEY=${FIREWORKS_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - KNOWLEDGE_BASE_PATH=/app/knowledge_base
+    volumes:
+      - ./knowledge_base:/app/knowledge_base
+      - ./src:/app/src
+    depends_on:
+      - redis
+      - mysql
+      - neo4j
+
+  # ------------------------------------------------------------------
+  # Redis (Dramatiq broker)
+  # ------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  # ------------------------------------------------------------------
+  # MySQL (job tracking)
+  # ------------------------------------------------------------------
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: orgbuddy
+      MYSQL_USER: orgbuddy
+      MYSQL_PASSWORD: orgbuddy
+    ports:
+      - "3306:3306"
+    command: --mysql-native-password=ON
+    volumes:
+      - mysqldata:/var/lib/mysql
+
+  # ------------------------------------------------------------------
+  # Neo4j (graph DB)
+  # ------------------------------------------------------------------
+  neo4j:
+    image: neo4j:${NEO4J_VERSION:-5.26}
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD}
+      NEO4J_server_memory_heap_initial__size: ${NEO4J_HEAP_INITIAL:-512m}
+      NEO4J_server_memory_heap_max__size: ${NEO4J_HEAP_MAX:-1G}
+      NEO4J_server_memory_pagecache_size: ${NEO4J_PAGECACHE:-512m}
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4jdata:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u ${NEO4J_USER:-neo4j} -p ${NEO4J_PASSWORD} 'RETURN 1;' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+
+volumes:
+  mysqldata:
+  neo4jdata:

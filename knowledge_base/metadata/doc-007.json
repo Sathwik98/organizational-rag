@@ -1,0 +1,12 @@
+{
+  "document_id": "doc-007",
+  "file_name": "doc_007_payment_gateway_rca.docx",
+  "title": "RCA \u2014 Payment Gateway Timeout Incident",
+  "source": "confluence",
+  "author": "Asta",
+  "author_email": "asta@acmecorp.com",
+  "created_at": "2026-02-01T16:00:00Z",
+  "updated_at": "2026-02-03T10:00:00Z",
+  "namespace": "engineering",
+  "type": "rca"
+}
